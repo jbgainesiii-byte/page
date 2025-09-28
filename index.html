@@ -1,0 +1,26 @@
+from graphviz import Digraph
+
+# Create flow diagram
+dot = Digraph(comment="Detroit Business Navigator Flow", format="png")
+dot.attr(rankdir="LR", size="8,5")
+
+# Nodes
+dot.node("Pain", "Business Owner's Pain\n(Missed calls, no customers, overwhelm)", shape="box", style="filled", color="lightcoral")
+dot.node("Navigator", "Navigator Intake\n($250-$500 Blueprint)", shape="ellipse", style="filled", color="lightblue")
+dot.node("Plan", "Clear Plan: Pain → Solution → Outcome\n(Clarity & next steps)", shape="box", style="filled", color="lightgreen")
+dot.node("Install", "Install Systems\n(AI phone, reviews, CRM, SOPs)\n$350-$750/mo", shape="ellipse", style="filled", color="gold")
+dot.node("Referral", "Referral to Tools/Partners\n(Affiliate $, BSO, lenders)", shape="ellipse", style="filled", color="orange")
+dot.node("Outcome", "Outcome: More customers, time saved,\nfunding access, less stress", shape="box", style="filled", color="palegreen")
+
+# Edges
+dot.edge("Pain", "Navigator", label="Tell me what's wrong")
+dot.edge("Navigator", "Plan", label="Blueprint delivered")
+dot.edge("Plan", "Install", label="If they want you to set it up")
+dot.edge("Plan", "Referral", label="If they need external resources")
+dot.edge("Install", "Outcome")
+dot.edge("Referral", "Outcome")
+
+# Render to file
+dot.render("/mnt/data/detroit_business_navigator_flow")
+
+"/mnt/data/detroit_business_navigator_flow.png"
